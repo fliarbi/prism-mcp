@@ -4,6 +4,8 @@ Each dashboard below was built by an assistant from **one brief**, connected liv
 own tools, built the page, checked it with Prism's `check_report`, and handed back working HTML. Every page
 records the brief, the tool calls in order, and the checks the finished page passed.
 
+`check_report` is switched off on the public API for now, so open a new page in a browser to check it.
+
 | Dashboard | Use case | Built by | Prism calls | Live |
 | --- | --- | --- | ---: | --- |
 | [Air pollution: where it is reported, studied and patented](air-pollution-geo/README.md) | GEO intelligence (world map, India states, cities) | Claude | 19 | [open](https://fliarbi.com/demo/docs/prism-dashboards-3bb43e4c/air-pollution-geo/) |

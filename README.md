@@ -121,7 +121,7 @@ question needs:
 | **Literature mapping and radars** | how a field frames its findings year by year; what is new, rising and under-covered | `research.stance_trends`, `research.radar` | [Intermittent fasting](docs/use-cases/medical/intermittent-fasting-stance.md), [Green hydrogen](docs/use-cases/energy-climate/green-hydrogen-radar.md) |
 | **History and forecasts** | long measured series with backtested three-year scenarios | `analysis.history`, `analysis.scenarios` | [Vaccine hesitancy](docs/use-cases/public-health/vaccine-hesitancy-trend.md) |
 | **Geography lanes** | where a subject is studied, published, reported and patented, kept apart | `research.geography`, `news.geography` | [Dengue](docs/use-cases/public-health/dengue-geography.md) |
-| **Reports and dashboards** | interactive HTML built by the assistant and checked in a browser | `compose.report_check` | [Air pollution dashboard](docs/dashboards/air-pollution-geo/README.md) |
+| **Reports and dashboards** | interactive HTML built by the assistant from Prism data and charts | `news.charts`, `research.charts`, `compose.chart` | [Air pollution dashboard](docs/dashboards/air-pollution-geo/README.md) |
 
 <!-- topics:start -->
 ## Topic intelligence: 25 analytical pages
@@ -178,7 +178,7 @@ One report per disease with a view for each reader. **Policy makers:** research 
 | **Spreadsheet research** | one question across many rows, a value and a source per row, or an honest blank | *Energy density and cost for five battery chemistries.* |
 | **Citations and reading lists** | APA, Vancouver, BibTeX and more from stored metadata; what a reading list is missing | *What is my AI-ethics reading list missing?* |
 | **Structured insights** | counted statements, figure cards, figures over time, evidence (meta-analysis) tables with finding groups, cited summaries by year, charts from single documents | *EV sales share in India by year, and what studies found on adoption.* |
-| **Reports and dashboards** | HTML reports and dashboards built by the assistant, checked by `check_report` | *Build me a geo dashboard on air pollution in India.* |
+| **Reports and dashboards** | HTML reports and dashboards built by the assistant from Prism data and charts | *Build me a geo dashboard on air pollution in India.* |
 
 ## Who uses it
 
@@ -242,8 +242,8 @@ Prism raised the same model's score in **113 of 113** scenarios for Claude and *
 
 ## Dashboards, built from one brief
 
-An assistant connected to Prism can turn a brief into a working dashboard: it picks the tools, builds the page,
-and checks it with `check_report` before handing it over. First example, **[Air pollution geo-intelligence](docs/dashboards/air-pollution-geo/README.md)**:
+An assistant connected to Prism can turn a brief into a working dashboard: it picks the tools and builds the page.
+Open the page in a browser to check it before you share it. First example, **[Air pollution geo-intelligence](docs/dashboards/air-pollution-geo/README.md)**:
 a world map of where coverage is about, an India state map and city leaderboard, India against the world over time,
 where the subject is studied vs reported vs patented, the critical stories, and a data-quality panel. Built by Claude
 in 7 minutes from 19 Prism calls. [All dashboards](docs/dashboards/README.md)
@@ -317,7 +317,7 @@ Three fields ride on every payload, because each one has produced a confidently 
 | 1 | [Fliar dashboard](https://fliarbi.com/radar/dashboard?tab=radarapi) → **API keys** → create a key with **All data** access | One `rdr_` key for Prism, Radar and Prism News |
 | 2 | On the same page, buy prepaid credits and set a monthly spending limit | Credits at US$0.01 (₹0.84) each, minimum 500 |
 | 3 | `curl -fsSL https://radar-api.fliarbi.com/prism/install.sh \| bash`, then `prism login` | The `prism` command, `PRISM_URL` set, your key saved owner-only |
-| 4 | Connect your assistant (below), call `$PRISM_URL/v1/<feature>`, or use the `prism` command | The same 88 public tools over MCP, REST and the CLI |
+| 4 | Connect your assistant (below), call `$PRISM_URL/v1/<feature>`, or use the `prism` command | The same 108 public tools over MCP, REST and the CLI |
 
 **Claude Code**
 ```bash
@@ -353,7 +353,7 @@ response carries the credits it used in the `X-Prism-Credits` header; the full t
 
 | Kind of call | Examples | Credits |
 | --- | --- | ---: |
-| Quick counts and series | `news.trends`, `news.trending`, `analysis.history`, `analysis.scenarios`, `compose.report_check` | 1 |
+| Quick counts and series | `news.trends`, `news.trending`, `analysis.history`, `analysis.scenarios` | 1 |
 | Places, sources, tone | `news.geography`, `news.entities`, `news.sentiment`, `news.sources` | 2 |
 | Statements, figures over time | `research.insights`, `news.insights`, `news.series` | 3 to 5 |
 | Literature and geography lanes | `research.stance_trends`, `research.geography`, `research.statistics`, `research.counter_evidence`, `news.critical` | 5 |
@@ -363,7 +363,10 @@ response carries the credits it used in the `X-Prism-Credits` header; the full t
 | Radars, rewrites, themes | `research.radar`, `research.improve`, `news.themes`, `news.recent` | 12 |
 | Evidence reading and briefs | `research.evidence`, `research.brief`, `research.audit`, `research.citations`, `news.overview` | 20 |
 | Tables across many rows | `research.table` | 30 |
-| Claim against claim, full articles | `research.compare`, `compose.article` | 50 |
+| Claim against claim | `research.compare` | 50 |
+
+**Switched off for now:** `check_report`, `quick_story`, `write_article` and `drive_plan` are off on the public API while
+they are made safer to run. A call to one of them says so and costs nothing.
 
 Prices are set from each feature's measured running cost (index compute time and model tokens) with headroom
 for reliability; limits per minute, concurrent calls and daily credits rise with your usage level, as on Radar.
